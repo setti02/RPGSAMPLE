@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://dk82f13qdaip0"]
+
+[ext_resource type="Script" uid="uid://rpspub53vyf1" path="res://core/game_objects/collectables/paint/paint.gd" id="1_xq6tu"]
+[ext_resource type="Texture2D" uid="uid://32xlqikx31rs" path="res://core/game_objects/collectables/paint/paint fill quadruple precision.png" id="2_w8x3d"]
+[ext_resource type="PackedScene" uid="uid://brxa1aj0qdr67" path="res://core/components/masked_sprite/masked_sprite.tscn" id="3_3btvp"]
+[ext_resource type="Texture2D" uid="uid://br3x13o51ul6q" path="res://core/game_objects/collectables/paint/paint outline quadruple precision.png" id="3_yie6p"]
+[ext_resource type="Shader" uid="uid://d3fbqmq7mqbdv" path="res://core/components/masked_sprite/masked_sprite.gdshader" id="4_2d4e7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t003k"]
+resource_local_to_scene = true
+shader = ExtResource("4_2d4e7")
+shader_parameter/opacity = 1.0
+shader_parameter/outline_texture = ExtResource("3_yie6p")
+shader_parameter/fill_texture = ExtResource("2_w8x3d")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/fill_color = Color(1, 1, 1, 1)
+shader_parameter/outline_scale = Vector2(1, 1)
+shader_parameter/fill_scale = Vector2(1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2u65d"]
+radius = 32.0
+
+[node name="Paint" type="Node2D" node_paths=PackedStringArray("sprite", "hitbox")]
+script = ExtResource("1_xq6tu")
+sound = 6
+array_name = "paints"
+id_group = "paints"
+sprite = NodePath("MaskedSprite")
+hitbox = NodePath("Hitbox")
+copy_area_theme = false
+
+[node name="MaskedSprite" parent="." instance=ExtResource("3_3btvp")]
+material = SubResource("ShaderMaterial_t003k")
+scale = Vector2(96, 96)
+outline_texture = ExtResource("3_yie6p")
+fill_texture = ExtResource("2_w8x3d")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["paint"]]
+collision_mask = 0
+
+[node name="CircleShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_2u65d")
