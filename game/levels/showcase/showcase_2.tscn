@@ -1,0 +1,940 @@
+[gd_scene load_steps=26 format=4 uid="uid://4cgsmdoo3q56"]
+
+[ext_resource type="Script" path="res://core/system/scene/area.gd" id="1_xfcds"]
+[ext_resource type="Resource" uid="uid://bnkml2vts6jbf" path="res://game/themes/custom/orange_theme.tres" id="2_nnty0"]
+[ext_resource type="Script" path="res://core/system/folder_2d.gd" id="3_ha7im"]
+[ext_resource type="PackedScene" uid="uid://dq45r84k0k6e2" path="res://core/game_objects/other/floor/floor.tscn" id="4_v71oc"]
+[ext_resource type="PackedScene" uid="uid://lgefvp2uysn3" path="res://core/game_objects/solids/tile_map/solid_tile_set.tscn" id="5_nld2u"]
+[ext_resource type="Script" path="res://core/game_objects/solids/solid.gd" id="6_15vwj"]
+[ext_resource type="Script" path="res://core/components/tick_based_animator.gd" id="7_k5cuy"]
+[ext_resource type="PackedScene" uid="uid://bf8htjaobfs6b" path="res://core/game_objects/other/checkpoint/checkpoint.tscn" id="8_p3lvd"]
+[ext_resource type="PackedScene" uid="uid://d2tu2qgth8he6" path="res://core/game_objects/other/enemy/enemy.tscn" id="9_p5fsj"]
+[ext_resource type="PackedScene" uid="uid://b1dbw36tkmvwy" path="res://core/game_objects/collectables/coin/coin.tscn" id="10_gquyg"]
+
+[sub_resource type="Animation" id="Animation_0yqew"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4waaj"]
+resource_name = "new_animation"
+length = 4.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-240, 0), Vector2(-240, -240), Vector2(0, -240), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wg5xf"]
+_data = {
+"RESET": SubResource("Animation_0yqew"),
+"new_animation": SubResource("Animation_4waaj")
+}
+
+[sub_resource type="Animation" id="Animation_7g1xw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n4we8"]
+resource_name = "new_animation"
+length = 4.0
+loop_mode = 1
+step = 0.033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-336, 0), Vector2(-336, -336), Vector2(0, -336), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jbrio"]
+_data = {
+"RESET": SubResource("Animation_7g1xw"),
+"new_animation": SubResource("Animation_n4we8")
+}
+
+[sub_resource type="Animation" id="Animation_pf7i4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ujttf"]
+resource_name = "new_animation"
+length = 4.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-240, 0), Vector2(-240, -240), Vector2(0, -240), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_78www"]
+_data = {
+"RESET": SubResource("Animation_pf7i4"),
+"new_animation": SubResource("Animation_ujttf")
+}
+
+[sub_resource type="Animation" id="Animation_y846c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_smven"]
+resource_name = "new_animation"
+length = 1.5
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -216), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_msmvx"]
+_data = {
+"RESET": SubResource("Animation_y846c"),
+"new_animation": SubResource("Animation_smven")
+}
+
+[sub_resource type="Animation" id="Animation_0ofqi"]
+resource_name = "new_animation"
+length = 0.75
+loop_mode = 2
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(120, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cpy87"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dihvn"]
+_data = {
+"RESET": SubResource("Animation_cpy87"),
+"new_animation": SubResource("Animation_0ofqi")
+}
+
+[node name="Showcase2" type="Node2D" groups=["area"]]
+script = ExtResource("1_xfcds")
+level_code = "5/16"
+bottom_text = "Thought this was \"just\" a remake?"
+theme = ExtResource("2_nnty0")
+metadata/_edit_lock_ = true
+
+[node name="Floors" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Floor" parent="Floors" instance=ExtResource("4_v71oc")]
+offset_right = 32.0
+offset_bottom = 20.0
+color_1 = Color(0.585062, 0.585062, 0.585062, 1)
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="TileBasedWall" parent="Walls" instance=ExtResource("5_nld2u")]
+tile_map_data = PackedByteArray("AAABABQAAAACAAMAAAABABMAAAACAAIAAAABABIAAAAFAAIAAAABABEAAAADAAIAAAABABAAAAADAAIAAAABAA8AAAADAAIAAAABAA4AAAADAAIAAAABAA0AAAAFAAEAAAABAAwAAAACAAIAAAABAAsAAAAFAAIAAAABAAoAAAADAAIAAAABAAkAAAADAAIAAAABAAgAAAADAAIAAAABAAcAAAADAAIAAAABAAYAAAADAAIAAAABAAUAAAADAAIAAAABAAQAAAADAAIAAAABAAMAAAADAAIAAAABAAIAAAADAAIAAAABAAEAAAAFAAEAAAABAAAAAAACAAIAAAABAP//AAACAAEAAAAAABQAAAACAAMAAAAAABMAAAACAAIAAAAAABIAAAACAAIAAAAAABEAAAACAAIAAAAAABAAAAACAAIAAAAAAA8AAAACAAIAAAAAAA4AAAACAAIAAAAAAA0AAAACAAIAAAAAAAwAAAACAAIAAAAAAAsAAAACAAIAAAAAAAoAAAACAAIAAAAAAAkAAAACAAIAAAAAAAgAAAACAAIAAAAAAAcAAAACAAIAAAAAAAYAAAACAAIAAAAAAAUAAAACAAIAAAAAAAQAAAACAAIAAAAAAAMAAAACAAIAAAAAAAIAAAACAAIAAAAAAAEAAAACAAIAAAAAAAAAAAACAAIAAAAAAP//AAACAAEAAAD//xQAAAABAAMAAAD//xMAAAABAAIAAAD//xIAAAABAAIAAAD//xEAAAABAAIAAAD//xAAAAABAAIAAAD//w8AAAABAAIAAAD//w4AAAABAAIAAAD//w0AAAABAAIAAAD//wwAAAABAAIAAAD//wsAAAABAAIAAAD//woAAAABAAIAAAD//wkAAAABAAIAAAD//wgAAAABAAIAAAD//wcAAAABAAIAAAD//wYAAAABAAIAAAD//wUAAAABAAIAAAD//wQAAAABAAIAAAD//wMAAAABAAIAAAD//wIAAAABAAIAAAD//wEAAAABAAIAAAD//wAAAAABAAIAAAD/////AAABAAEAAAAgAAEAAAADAAIAAAAgAAAAAAADAAIAAAAgAP//AAADAAEAAAAfAAEAAAACAAIAAAAfAAAAAAACAAIAAAAfAP//AAACAAEAAAAeAAEAAAAGAAEAAAAeAAAAAAACAAIAAAAeAP//AAACAAEAAAAdAAEAAAACAAMAAAAdAAAAAAACAAIAAAAdAP//AAACAAEAAAAcAAEAAAACAAMAAAAcAAAAAAACAAIAAAAcAP//AAACAAEAAAAbAAEAAAACAAMAAAAbAAAAAAACAAIAAAAbAP//AAACAAEAAAAaAAEAAAACAAMAAAAaAAAAAAACAAIAAAAaAP//AAACAAEAAAAZAAEAAAACAAMAAAAZAAAAAAACAAIAAAAZAP//AAACAAEAAAAYAAEAAAACAAMAAAAYAAAAAAACAAIAAAAYAP//AAACAAEAAAAXAAEAAAACAAMAAAAXAAAAAAACAAIAAAAXAP//AAACAAEAAAAWAAEAAAACAAMAAAAWAAAAAAACAAIAAAAWAP//AAACAAEAAAAVAAEAAAACAAMAAAAVAAAAAAACAAIAAAAVAP//AAACAAEAAAAUAAEAAAACAAMAAAAUAAAAAAACAAIAAAAUAP//AAACAAEAAAATAAEAAAACAAMAAAATAAAAAAACAAIAAAATAP//AAACAAEAAAASAAEAAAACAAMAAAASAAAAAAACAAIAAAASAP//AAACAAEAAAARAAEAAAACAAMAAAARAAAAAAACAAIAAAARAP//AAACAAEAAAAQAAEAAAACAAMAAAAQAAAAAAACAAIAAAAQAP//AAACAAEAAAAPAAEAAAACAAMAAAAPAAAAAAACAAIAAAAPAP//AAACAAEAAAAOAAEAAAAFAAEAAAAOAAAAAAACAAIAAAAOAP//AAACAAEAAAANAAEAAAACAAIAAAANAAAAAAACAAIAAAANAP//AAACAAEAAAAMAAEAAAACAAIAAAAMAAAAAAACAAIAAAAMAP//AAACAAEAAAALAAEAAAAGAAEAAAALAAAAAAACAAIAAAALAP//AAACAAEAAAAKAAEAAAACAAMAAAAKAAAAAAACAAIAAAAKAP//AAACAAEAAAAJAAEAAAACAAMAAAAJAAAAAAACAAIAAAAJAP//AAACAAEAAAAIAAEAAAACAAMAAAAIAAAAAAACAAIAAAAIAP//AAACAAEAAAAHAAEAAAACAAMAAAAHAAAAAAACAAIAAAAHAP//AAACAAEAAAAGAAEAAAACAAMAAAAGAAAAAAACAAIAAAAGAP//AAACAAEAAAAFAAEAAAACAAMAAAAFAAAAAAACAAIAAAAFAP//AAACAAEAAAAEAAEAAAACAAMAAAAEAAAAAAACAAIAAAAEAP//AAACAAEAAAADAAEAAAACAAMAAAADAAAAAAACAAIAAAADAP//AAACAAEAAAACAAEAAAACAAMAAAACAAAAAAACAAIAAAACAP//AAACAAEAAAAgABQAAAADAAMAAAAgABMAAAADAAIAAAAgABIAAAADAAIAAAAgABEAAAADAAIAAAAgABAAAAADAAIAAAAgAA8AAAADAAIAAAAgAA4AAAADAAIAAAAgAA0AAAADAAIAAAAgAAwAAAADAAIAAAAgAAsAAAADAAIAAAAgAAoAAAADAAIAAAAgAAkAAAADAAIAAAAgAAgAAAADAAIAAAAgAAcAAAADAAIAAAAgAAYAAAADAAIAAAAgAAUAAAADAAIAAAAgAAQAAAADAAIAAAAgAAMAAAADAAIAAAAgAAIAAAADAAIAAAAfABQAAAACAAMAAAAfABMAAAACAAIAAAAfABIAAAACAAIAAAAfABEAAAACAAIAAAAfABAAAAACAAIAAAAfAA8AAAACAAIAAAAfAA4AAAACAAIAAAAfAA0AAAACAAIAAAAfAAwAAAACAAIAAAAfAAsAAAACAAIAAAAfAAoAAAACAAIAAAAfAAkAAAACAAIAAAAfAAgAAAACAAIAAAAfAAcAAAACAAIAAAAfAAYAAAACAAIAAAAfAAUAAAACAAIAAAAfAAQAAAACAAIAAAAfAAMAAAACAAIAAAAfAAIAAAACAAIAAAAeABQAAAACAAMAAAAeABMAAAACAAIAAAAeABIAAAAGAAIAAAAeABEAAAABAAIAAAAeABAAAAABAAIAAAAeAA8AAAABAAIAAAAeAA4AAAABAAIAAAAeAA0AAAABAAIAAAAeAAwAAAABAAIAAAAeAAsAAAABAAIAAAAeAAoAAAABAAIAAAAeAAkAAAABAAIAAAAeAAgAAAABAAIAAAAeAAcAAAABAAIAAAAeAAYAAAABAAIAAAAeAAUAAAABAAIAAAAeAAQAAAABAAIAAAAeAAMAAAABAAIAAAAeAAIAAAABAAIAAAAdABQAAAACAAMAAAAdABMAAAACAAIAAAAdABIAAAACAAEAAAAcABQAAAACAAMAAAAcABMAAAACAAIAAAAcABIAAAACAAEAAAAbABQAAAACAAMAAAAbABMAAAACAAIAAAAbABIAAAACAAEAAAAaABQAAAACAAMAAAAaABMAAAACAAIAAAAaABIAAAACAAEAAAAZABQAAAACAAMAAAAZABMAAAACAAIAAAAZABIAAAACAAEAAAAYABQAAAACAAMAAAAYABMAAAACAAIAAAAYABIAAAACAAEAAAAXABQAAAACAAMAAAAXABMAAAACAAIAAAAXABIAAAAFAAIAAAAWABQAAAACAAMAAAAWABMAAAACAAIAAAAWABIAAAAGAAIAAAAVABQAAAACAAMAAAAVABMAAAACAAIAAAAVABIAAAACAAEAAAAUABQAAAACAAMAAAAUABMAAAACAAIAAAAUABIAAAACAAEAAAATABQAAAACAAMAAAATABMAAAACAAIAAAATABIAAAACAAEAAAASABQAAAACAAMAAAASABMAAAACAAIAAAASABIAAAACAAEAAAARABQAAAACAAMAAAARABMAAAACAAIAAAARABIAAAACAAEAAAAQABQAAAACAAMAAAAQABMAAAACAAIAAAAPABQAAAACAAMAAAAPABMAAAACAAIAAAAOABQAAAACAAMAAAAOABMAAAACAAIAAAANABQAAAACAAMAAAANABMAAAACAAIAAAAMABQAAAACAAMAAAAMABMAAAACAAIAAAALABQAAAACAAMAAAALABMAAAACAAIAAAAKABQAAAACAAMAAAAKABMAAAACAAIAAAAJABQAAAACAAMAAAAJABMAAAACAAIAAAAIABQAAAACAAMAAAAIABMAAAACAAIAAAAHABQAAAACAAMAAAAHABMAAAACAAIAAAAHABIAAAACAAIAAAAGABQAAAACAAMAAAAGABMAAAACAAIAAAAGABIAAAAGAAIAAAAFABQAAAACAAMAAAAFABMAAAACAAIAAAAFABIAAAACAAEAAAAEABQAAAACAAMAAAAEABMAAAACAAIAAAAEABIAAAACAAEAAAADABQAAAACAAMAAAADABMAAAACAAIAAAADABIAAAACAAEAAAACABQAAAACAAMAAAACABMAAAACAAIAAAACABIAAAACAAEAAAACAA0AAAADAAMAAAACAAwAAAADAAIAAAACAAsAAAADAAEAAAAFAAsAAAABAAEAAAAFAAwAAAABAAIAAAAFAA0AAAABAAMAAAAGAAsAAAACAAEAAAAGAAwAAAACAAIAAAAGAA0AAAAGAAEAAAAGAA4AAAABAAIAAAAGAA8AAAABAAIAAAAHAA4AAAADAAIAAAAHAA0AAAADAAIAAAAHAAwAAAADAAIAAAAHAAsAAAADAAEAAAAKAAsAAAABAAEAAAAHAA8AAAAFAAIAAAAQABIAAAACAAEAAAAIABIAAAACAAIAAAAJABIAAAACAAIAAAAKABIAAAACAAIAAAALABIAAAACAAIAAAAMABIAAAAFAAIAAAANABIAAAACAAEAAAAOABIAAAACAAEAAAAPABIAAAACAAEAAAANAAcAAAACAAIAAAAMAAcAAAACAAIAAAAMAAYAAAACAAIAAAAMAAUAAAACAAIAAAAMAAQAAAACAAIAAAAMAAMAAAACAAIAAAAMAAIAAAACAAIAAAALAAYAAAABAAIAAAALAAUAAAABAAIAAAALAAQAAAABAAIAAAALAAMAAAABAAIAAAALAAIAAAABAAIAAAALAAcAAAABAAIAAAAKABEAAAACAAIAAAAKABAAAAACAAIAAAAKAA8AAAACAAEAAAAJABEAAAACAAIAAAAJABAAAAACAAIAAAAJAA8AAAACAAEAAAAIABEAAAACAAIAAAAIABAAAAACAAIAAAAIAA8AAAACAAEAAAAHABEAAAACAAIAAAAHABAAAAACAAIAAAAGABEAAAABAAIAAAAGABAAAAABAAIAAAALAAoAAAABAAIAAAALAAkAAAABAAIAAAALAAgAAAABAAIAAAAMAAoAAAADAAIAAAAMAAkAAAADAAIAAAAMAAgAAAAFAAEAAAAMAAsAAAADAAIAAAALAAsAAAAGAAIAAAAMAAwAAAADAAMAAAALAAwAAAACAAMAAAAKAAwAAAABAAMAAAAMABEAAAADAAIAAAAMABAAAAADAAIAAAAMAA8AAAADAAEAAAALABEAAAACAAIAAAALABAAAAACAAIAAAALAA8AAAACAAEAAAAWAAgAAAAGAAEAAAAWAAcAAAACAAEAAAAVAAgAAAACAAMAAAAVAAcAAAACAAEAAAAUAAgAAAACAAMAAAAUAAcAAAACAAEAAAATAAgAAAABAAMAAAATAAcAAAABAAEAAAANAAgAAAACAAMAAAAWABEAAAABAAIAAAAWABAAAAABAAIAAAAWAA8AAAABAAIAAAAWAA4AAAABAAIAAAAWAA0AAAABAAIAAAAWAAwAAAABAAIAAAAWAAsAAAABAAIAAAAWAAoAAAABAAIAAAAWAAkAAAABAAIAAAAXABEAAAADAAIAAAAXABAAAAADAAIAAAAXAA8AAAADAAIAAAAXAA4AAAADAAIAAAAXAA0AAAADAAIAAAAXAAwAAAADAAIAAAAXAAsAAAADAAIAAAAXAAoAAAADAAIAAAAXAAkAAAADAAIAAAAXAAgAAAADAAIAAAAXAAcAAAADAAEAAAAGAAYAAAAAAAAAAAAOAAgAAAACAAMAAAAOAAcAAAAFAAIAAAANAAIAAAACAAIAAAANAAMAAAACAAIAAAANAAQAAAACAAIAAAANAAUAAAACAAIAAAANAAYAAAACAAIAAAAPAAcAAAACAAEAAAAPAAgAAAACAAMAAAAOAAIAAAADAAIAAAAOAAMAAAADAAIAAAAOAAQAAAADAAIAAAAOAAUAAAADAAIAAAAOAAYAAAADAAIAAAAQAAcAAAADAAEAAAAQAAgAAAADAAMAAAARAA0AAAACAAIAAAAQAAwAAAABAAEAAAAQAA0AAAABAAIAAAAQAA4AAAABAAMAAAARAA4AAAACAAMAAAASAA4AAAADAAMAAAASAA0AAAADAAIAAAASAAwAAAADAAEAAAARAAwAAAACAAEAAAA=")
+metadata/_edit_lock_ = true
+
+[node name="Square1" type="Node2D" parent="Walls"]
+editor_description = "This folder doesn't get scanned at launch. Put everything purely decorative that doesn't use IDs here."
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Wall1" type="Node2D" parent="Walls/Square1"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square1/Wall1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 336.0
+offset_right = 528.0
+offset_bottom = 528.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square1/Wall1"]
+libraries = {
+"": SubResource("AnimationLibrary_wg5xf")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 120
+
+[node name="Wall2" type="Node2D" parent="Walls/Square1"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square1/Wall2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 336.0
+offset_right = 528.0
+offset_bottom = 528.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square1/Wall2"]
+libraries = {
+"": SubResource("AnimationLibrary_wg5xf")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+
+[node name="Square2" type="Node2D" parent="Walls"]
+script = ExtResource("3_ha7im")
+
+[node name="Wall1" type="Node2D" parent="Walls/Square2"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square2/Wall1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 960.0
+offset_top = 768.0
+offset_right = 1056.0
+offset_bottom = 864.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square2/Wall1"]
+libraries = {
+"": SubResource("AnimationLibrary_jbrio")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+bpm = 50.0
+
+[node name="Wall3" type="Node2D" parent="Walls/Square2"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square2/Wall3"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 960.0
+offset_top = 768.0
+offset_right = 1056.0
+offset_bottom = 864.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square2/Wall3"]
+libraries = {
+"": SubResource("AnimationLibrary_jbrio")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 120
+bpm = 50.0
+
+[node name="Wall2" type="Node2D" parent="Walls/Square2"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square2/Wall2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 912.0
+offset_top = 720.0
+offset_right = 1008.0
+offset_bottom = 816.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square2/Wall2"]
+libraries = {
+"": SubResource("AnimationLibrary_78www")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 60
+bpm = 50.0
+
+[node name="Wall4" type="Node2D" parent="Walls/Square2"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Square2/Wall4"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 912.0
+offset_top = 720.0
+offset_right = 1008.0
+offset_bottom = 816.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+outline_z_offset = 4
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 0.666667)
+fill_color = Color(0.6, 0.6, 0.6, 0.666667)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Square2/Wall4"]
+libraries = {
+"": SubResource("AnimationLibrary_78www")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 180
+bpm = 50.0
+
+[node name="Crushers1" type="Node2D" parent="Walls"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 768.0
+offset_top = 96.0
+offset_right = 816.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid2" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 732.0
+offset_top = 312.0
+offset_right = 852.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid3" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1056.0
+offset_top = 96.0
+offset_right = 1104.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid4" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1020.0
+offset_top = 312.0
+offset_right = 1140.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid5" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1344.0
+offset_top = 96.0
+offset_right = 1392.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid6" type="Control" parent="Walls/Crushers1"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1308.0
+offset_top = 312.0
+offset_right = 1428.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Crushers1"]
+libraries = {
+"": SubResource("AnimationLibrary_msmvx")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+
+[node name="Crushers2" type="Node2D" parent="Walls"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Crushers2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 912.0
+offset_top = 96.0
+offset_right = 960.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid2" type="Control" parent="Walls/Crushers2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 876.0
+offset_top = 312.0
+offset_right = 996.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid3" type="Control" parent="Walls/Crushers2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1200.0
+offset_top = 96.0
+offset_right = 1248.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid4" type="Control" parent="Walls/Crushers2"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1164.0
+offset_top = 312.0
+offset_right = 1284.0
+offset_bottom = 336.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Crushers2"]
+libraries = {
+"": SubResource("AnimationLibrary_msmvx")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 45
+
+[node name="Crushers3" type="Node2D" parent="Walls"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Crushers3"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1152.0
+offset_top = 336.0
+offset_right = 1176.0
+offset_bottom = 528.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid2" type="Control" parent="Walls/Crushers3"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1296.0
+offset_top = 528.0
+offset_right = 1320.0
+offset_bottom = 720.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Crushers3"]
+libraries = {
+"": SubResource("AnimationLibrary_dihvn")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+
+[node name="Crushers4" type="Node2D" parent="Walls"]
+script = ExtResource("3_ha7im")
+
+[node name="Solid" type="Control" parent="Walls/Crushers4"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1296.0
+offset_top = 336.0
+offset_right = 1320.0
+offset_bottom = 528.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="Solid2" type="Control" parent="Walls/Crushers4"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1152.0
+offset_top = 528.0
+offset_right = 1176.0
+offset_bottom = 720.0
+script = ExtResource("6_15vwj")
+dynamic_hitbox = true
+copy_area_theme = false
+outline_theme_link = "key_outline"
+fill_theme_link = "key_fill"
+outline_color = Color(0.266667, 0.266667, 0.266667, 1)
+fill_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TickBasedAnimator" type="AnimationPlayer" parent="Walls/Crushers4"]
+libraries = {
+"": SubResource("AnimationLibrary_dihvn")
+}
+autoplay = "new_animation"
+script = ExtResource("7_k5cuy")
+start_time = 45
+
+[node name="Checkpoints" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Checkpoint" parent="Checkpoints" instance=ExtResource("8_p3lvd")]
+offset_left = 96.0
+offset_top = 672.0
+offset_right = 288.0
+offset_bottom = 864.0
+type = 1
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("8_p3lvd")]
+offset_left = 1152.0
+offset_top = 720.0
+offset_right = 1440.0
+offset_bottom = 864.0
+type = 1
+
+[node name="Enemies" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(120, 456)
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(120, 408)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(168, 456)
+
+[node name="Enemy18" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(312, 360)
+
+[node name="Enemy19" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(312, 408)
+
+[node name="Enemy25" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(120, 504)
+
+[node name="Enemy26" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(264, 312)
+
+[node name="Enemy27" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(312, 216)
+
+[node name="Enemy28" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(168, 168)
+
+[node name="Enemy29" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(504, 456)
+
+[node name="Enemy30" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(456, 408)
+
+[node name="Enemy5" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(312, 264)
+
+[node name="Enemy7" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(360, 264)
+
+[node name="Enemy9" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(168, 120)
+
+[node name="Enemy11" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(216, 120)
+
+[node name="Enemy10" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(120, 120)
+
+[node name="Enemy8" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(456, 264)
+
+[node name="Enemy13" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(744, 552)
+
+[node name="Enemy32" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(648, 792)
+
+[node name="Enemy33" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(696, 840)
+
+[node name="Enemy41" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(744, 840)
+
+[node name="Enemy34" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(648, 840)
+
+[node name="Enemy43" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(648, 744)
+
+[node name="Enemy36" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(888, 792)
+
+[node name="Enemy37" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(984, 744)
+
+[node name="Enemy39" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1032, 744)
+
+[node name="Enemy40" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(936, 600)
+
+[node name="Enemy45" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(936, 648)
+
+[node name="Enemy46" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(888, 552)
+
+[node name="Enemy47" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(840, 552)
+
+[node name="Enemy49" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1032, 456)
+
+[node name="Enemy50" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1296, 432)
+
+[node name="Enemy54" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1296, 624)
+
+[node name="Enemy55" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1392, 624)
+
+[node name="Enemy56" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1200, 624)
+
+[node name="Enemy57" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1200, 432)
+
+[node name="Enemy58" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1392, 432)
+
+[node name="Enemy51" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1392, 528)
+
+[node name="Enemy52" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1200, 528)
+
+[node name="Enemy53" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1080, 312)
+
+[node name="Enemy60" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1128, 120)
+
+[node name="Enemy61" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1128, 168)
+
+[node name="Enemy62" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(840, 216)
+
+[node name="Enemy63" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(792, 216)
+
+[node name="Enemy64" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(744, 216)
+
+[node name="Enemy65" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1416, 216)
+
+[node name="Enemy66" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1368, 216)
+
+[node name="Enemy67" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1320, 216)
+
+[node name="Enemy59" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(1032, 312)
+
+[node name="Enemy42" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(984, 600)
+
+[node name="Enemy38" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(888, 744)
+
+[node name="Enemy16" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(720, 528)
+
+[node name="Enemy17" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(696, 504)
+
+[node name="Enemy22" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(672, 480)
+
+[node name="Enemy31" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(648, 456)
+rotation = -0.136403
+
+[node name="Enemy6" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(120, 168)
+
+[node name="Enemy20" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(216, 312)
+
+[node name="Enemy12" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(504, 120)
+
+[node name="Enemy14" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(456, 120)
+
+[node name="Enemy15" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(408, 264)
+
+[node name="Enemy21" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(360, 312)
+
+[node name="Enemy23" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(504, 408)
+
+[node name="Enemy24" parent="Enemies" instance=ExtResource("9_p5fsj")]
+position = Vector2(504, 504)
+
+[node name="Coins" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Coin" parent="Coins" instance=ExtResource("10_gquyg")]
+position = Vector2(840, 120)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("10_gquyg")]
+position = Vector2(888, 120)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("10_gquyg")]
+position = Vector2(1272, 120)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("10_gquyg")]
+position = Vector2(1320, 120)
+
+[node name="Keys" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="GoldDoors" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="KeyDoors" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Paints" type="Node2D" parent="."]
+script = ExtResource("3_ha7im")
+metadata/_edit_lock_ = true
+
+[node name="Solid" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1128.0
+offset_top = 720.0
+offset_right = 1176.0
+offset_bottom = 876.0
+script = ExtResource("6_15vwj")
+
+[node name="Solid2" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1416.0
+offset_top = 720.0
+offset_right = 1464.0
+offset_bottom = 876.0
+script = ExtResource("6_15vwj")
